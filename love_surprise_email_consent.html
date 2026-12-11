@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یک سورپرایز عاشقانه ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--pink:#df6f98;--deep:#a83e6b;--ink:#59283f;--soft:#fff0f5}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:20px;display:grid;place-items:center;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 15%,#ffe0eb,transparent 30%),radial-gradient(circle at 90% 85%,#ffd1e1,transparent 32%),linear-gradient(135deg,#fff7fa,#ffe8f0);overflow-x:hidden}
+.float{position:fixed;bottom:-45px;color:#e99bb8;opacity:.42;animation:rise 11s linear infinite;pointer-events:none;z-index:0}
+@keyframes rise{to{transform:translateY(-115vh) rotate(360deg)}}
+.card{width:min(100%,570px);background:#ffffffed;border:1px solid white;border-radius:28px;padding:30px 25px;box-shadow:0 22px 70px #a9446b22;text-align:center;position:relative;z-index:1}
+.badge{display:inline-block;background:#fff0f5;color:#c04f7d;border-radius:30px;padding:7px 15px;font-size:13px}
+.progress{height:6px;background:#f8e1e9;border-radius:10px;overflow:hidden;margin:22px 0}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#f49ab8,#d94f83);transition:width .35s}
+.emoji{font-size:52px;margin:12px 0 5px}
+h1{font-size:clamp(23px,5vw,30px);margin:8px 0 12px}
+p{color:#946579;line-height:1.95;margin:0 auto 22px}
+button{font:inherit;border:0;border-radius:15px;padding:13px 17px;cursor:pointer;transition:transform .18s,box-shadow .18s}
+button:active{transform:scale(.98)}
+.primary{background:linear-gradient(135deg,#ed78a0,#d94f83);color:white;font-weight:800;box-shadow:0 8px 18px #e88aaa55}
+.primary:hover{transform:translateY(-2px);box-shadow:0 12px 22px #e88aaa77}
+.choices{display:grid;gap:11px}
+.fake{background:#f7edf1;color:#bba5ae;cursor:not-allowed;opacity:.8}
+.hint,.small{font-size:12px;color:#b58a9b;margin-top:16px}
+.hidden{display:none!important}
+.place-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:20px 0}
+.place{background:#fff5f8;border:1px solid #f4d5e1;color:#774158;padding:15px 9px;border-radius:17px}
+.place span{display:block;font-size:28px;margin-bottom:5px}
+.place.selected{border:2px solid #dc6791;background:#ffeaf1;box-shadow:0 5px 16px #e88aaa33}
+.next{width:100%;margin-top:5px}
+.envelope-wrap{display:grid;place-items:center;margin:15px auto 18px}
+.envelope{font-size:100px;background:none;padding:0;filter:drop-shadow(0 10px 10px #d4779a33);animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.letter{background:#fff9f1;border:1px solid #f0cbd8;border-radius:18px;padding:20px;margin-top:15px;text-align:right;line-height:2;color:#82516a}
+.letter strong{color:#b74373}
+.postcard{background:linear-gradient(145deg,#fffaf1,#ffe5ed);border:1px solid #f3c5d5;border-radius:22px;padding:23px 19px;margin-top:14px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 5px #fff8}
+.postcard:before,.postcard:after{content:"✿";position:absolute;color:#e7a0b7;font-size:40px;opacity:.5}
+.postcard:before{top:5px;left:12px}.postcard:after{bottom:4px;right:12px}
+.stamp{display:inline-block;border:2px dashed #d98aa7;border-radius:9px;padding:7px 10px;color:#bd6687;font-size:12px;margin-bottom:12px}
+.postcard h2{font-size:24px;color:#b74373;margin:8px 0}
+.postcard p{color:#81536a;margin:9px 0}
+.signature{font-weight:800;color:#b74373;margin-top:16px}
+.date-input{width:100%;font:inherit;border:1px solid #f0cbd8;border-radius:13px;padding:12px;background:#fffafd;color:#714257;margin:8px 0 16px}
+.secondary{background:#fff0f5;color:#b64b78;font-weight:700}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.music{position:fixed;top:14px;left:14px;z-index:3;background:#ffffffd9;color:#a9446b;border:1px solid #f5d6e1;padding:9px 12px;border-radius:30px;font-size:12px}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.petal{position:absolute;top:-25px;animation:fall 3.8s linear forwards;font-size:20px}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+@media(max-width:420px){.card{padding:25px 17px}.place-grid{gap:8px}.place{padding:13px 5px}.actions{grid-template-columns:1fr}}
+@media print{body{background:white;padding:0}.music,.no-print{display:none!important}.card{box-shadow:none;border:0;width:100%;padding:0}.postcard{box-shadow:none}}
+</style>
+</head>
+<body>
+<button class="music" id="musicBtn" aria-label="روشن یا خاموش کردن موسیقی">♪ موسیقی: خاموش</button>
+<audio id="music" loop preload="none">
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b6c8c0b.mp3?filename=romantic-piano-124008.mp3" type="audio/mpeg">
+</audio>
+<div id="confetti"></div>
+<div class="float" style="left:8%;animation-delay:0s">♥</div>
+<div class="float" style="left:26%;animation-delay:3s;font-size:20px">♥</div>
+<div class="float" style="left:78%;animation-delay:1s;font-size:30px">♥</div>
+<div class="float" style="left:93%;animation-delay:5s">♥</div>
+
+<main class="card">
+<section id="welcome">
+  <span class="badge">یک سورپرایز کوچولو برای تو</span>
+  <div class="emoji">🎀💌</div>
+  <h1>سلام عزیزم!</h1>
+  <p>یه چیزی آماده کردم که امیدوارم لبخند بیاره روی لبت...<br>حاضری سورپرایزت رو ببینی؟</p>
+  <button class="primary" id="start">بزن بریم ❤️</button>
+  <div class="small">با عشق ❤️</div>
+</section>
+
+<section id="quiz" class="hidden">
+  <span class="badge" id="stepLabel">سؤال عاشقانه • ۱ از ۱۰</span>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+  <div class="emoji" id="emoji">💌</div>
+  <h1 id="question"></h1><p id="subtitle"></p>
+  <div class="choices">
+    <button class="primary" id="yesBtn">آره ❤️</button>
+    <button class="fake" type="button" aria-disabled="true">نه 🙈</button>
+    <button class="fake" type="button" aria-disabled="true">نمی‌دونم 🤭</button>
+ </div>
+  <div class="hint">برای ادامه روی «آره ❤️» بزن 😉</div>
+</section>
+
+<section id="contactSection" class="hidden">
+  <span class="badge">ثبت پاسخ‌ها</span>
+  <div class="emoji">📩</div>
+  <h1>دوست داری پاسخهات رو بفرستی؟</h1>
+  <p>اگر مایلی، شماره موبایلت رو وارد کن تا همراه جواب‌هایی که دادی برای سازنده این صفحه ایمیل بشه. این کار اختیاریه.</p>
+  <label for="phoneInput">شماره موبایل (اختیاری)</label>
+  <input class="date-input" id="phoneInput" type="tel" inputmode="tel" autocomplete="tel" placeholder="مثلاً 09xxxxxxxxx">
+  <label style="display:flex;gap:9px;align-items:flex-start;text-align:right;font-size:13px;line-height:1.8;margin:8px 0 16px">
+    <input id="consentInput" type="checkbox" style="margin-top:7px">
+    با ارسال شماره و پاسخ‌هایم به ایمیل اعلام‌شده موافقم.
+  </label>
+  <button class="primary next" id="sendAnswers">ارسال پاسخ‌ها با ایمیل</button>
+  <button class="secondary next" id="skipContact">رد شدن و ادامه بدون ارسال</button>
+  <p class="small" id="sendStatus" aria-live="polite"></p>
+</section>
+
+<section id="letterSection" class="hidden">
+  <span class="badge">یه حرف از ته دل</span>
+  <div class="emoji">💌</div>
+  <h1>این نامه برای توئه</h1>
+  <p>روی پاکت بزن تا نامه‌ات باز بشه...</p>
+  <div class="envelope-wrap"><button class="envelope" id="openLetter" aria-label="باز کردن نامه">💌</button></div>
+  <div class="letter hidden" id="letterText">
+    عزیزم،<br>
+    شاید گفتن بعضی حرف‌ها رو در رو سخت باشه، برای همین این چند خط رو نوشتم.
+    از آشنایی با تو خوشحالم و دوست دارم بیشتر بشناسمت و کنار هم لحظه‌های قشنگی بسازیم.
+    <br><strong>اگه تو هم دوست داشته باشی، خوشحال می‌شم یه روز با هم بریم بیرون. ❤️</strong>
+    <br>
+ </div>
+  <button class="primary next hidden" id="toDate">بریم سراغ انتخاب قرار 🌷</button>
+</section>
+
+<section id="dateSection" class="hidden">
+  <span class="badge">مرحله بعد • انتخاب قرار</span>
+  <div class="emoji">🌹</div>
+  <h1>بریم یه قرار قشنگ؟</h1>
+  <p>کجا رو بیشتر دوست داری با هم بریم؟ انتخاب با توئه.</p>
+  <div class="place-grid">
+    <button class="place" data-place="کافه دنج" data-icon="☕"><span>☕</span>کافه دنج</button>
+    <button class="place" data-place="پارک و قدم‌زدن" data-icon="🌳"><span>🌳</span>پارک و قدم‌زدن</button>
+    <button class="place" data-place="کتاب‌فروشی و گشت‌وگذار" data-icon="📚"><span>📚</span>کتاب‌فروشی</button>
+    <button class="place" data-place="بستنی‌خوری" data-icon="🍦"><span>🍦</span>بستنی‌خوری</button>
+    <button class="place" data-place="سینما" data-icon="🎬"><span>🎬</span>سینما</button>
+    <button class="place" data-place="یک جای خوش‌منظره" data-icon="🌅"><span>🌅</span>جای خوش‌منظره</button>
+ </div>
+  <label for="dateInput">اگه دوست داری، تاریخ پیشنهادی رو هم انتخاب کن:</label>
+  <input class="date-input" id="dateInput" type="date">
+  <button class="primary next" id="makeInvite" disabled style="opacity:.45;cursor:not-allowed">ساخت کارت دعوت 💌</button>
+</section>
+
+<section id="inviteSection" class="hidden">
+  <div class="emoji">💗</div>
+  <h1>یک دعوت مخصوص تو!</h1>
+  <div class="postcard" id="postcard">
+    <div class="stamp">کارت پستال اختصاصی</div>
+    <div style="font-size:42px">🌷💌🌷</div>
+    <h2>دعوتی به یک قرار دونفره</h2>
+    <p>تقدیم به: <strong>تو</strong></p>
+    <p>از طرف: <strong>من</strong></p>
+    <p>مقصد قرارمون:</p>
+    <h2 id="chosenPlace">☕ کافه دنج</h2>
+    <p id="chosenDate">زمانش رو با هم هماهنگ می‌کنیم؛</p>
+    <p>مهم اینه که تو هم دوست داشته باشی و کنارم باشی. ❤️</p>
+    <div class="signature">با کلی ذوق 💕</div>
+ </div>
+  <p style="margin-top:18px">امیدوارم این دعوت کوچولو خوشحالت کنه! 🥹</p>
+  <div class="actions no-print">
+    <button class="primary" id="saveCard">ذخیره / چاپ کارت 🖨️</button>
+    <button class="secondary" id="shareCard">اشتراک‌گذاری لینک ↗</button>
+ </div>
+  <button class="secondary no-print" id="restart" style="margin-top:12px">از اول ببینیم؟</button>
+  <div class="small">هیچ جوابی از قبل ثبت یا برای کسی ارسال نمی‌شه؛ انتخاب و قبول قرار با خودته. ❤️</div>
+</section>
+</main>
+
+<script>
+const questions=[
+["💌","یه سؤال کوچولو دارم...","قول می‌دی با دقت جواب بدی؟ 😊"],
+["🥰","از حرف زدن با من خوشت میاد؟","حتی وقتی حرف خاصی برای گفتن نداریم؟"],
+["📱","وقتی پیامم رو می‌بینی خوشحال می‌شی؟","راستشو بگو، لبخندت لو می‌ده!"],
+["✨","تا حالا شده بی‌دلیل یاد من بیفتی؟","مثلاً وسط یه روز معمولی؟"],
+["😊","از شوخی‌ها و خنده‌هام خوشت میاد؟","حتی اگه بعضی وقتا خیلی لوس بشم؟"],
+["🌙","دوست داری با هم تا دیروقت حرف بزنیم؟","از اون حرف‌هایی که تموم نمی‌شن..."],
+["💭","اگه روز سختی داشته باشی، دوست داری کنارت باشم؟","من دوست دارم حالت خوب باشه."],
+["🌷","دوست داری با هم خاطره‌های قشنگ بسازیم؟","یه عالمه خاطره که بعداً یادشون بخندیم؟"],
+["💞","فکر می‌کنی کنار هم خوش می‌گذره؟","من که کلی ایده قشنگ دارم!"],
+["❤️","حالا سؤال اصلی... دوست داری بیشتر همدیگه رو بشناسیم؟","هر جوابی بدی، برام محترمه."]
+];
+const $=id=>document.getElementById(id);
+let current=0,selectedPlace=null,answers=[];
+function show(id){["welcome","quiz","contactSection","letterSection","dateSection","inviteSection"].forEach(x=>$(x).classList.toggle("hidden",x!==id));}
+function renderQuestion(){let q=questions[current];$("emoji").textContent=q[0];$("question").textContent=q[1];$("subtitle").textContent=q[2];$("stepLabel").textContent=`سؤال عاشقانه • ${current+1} از ${questions.length}`;$("bar").style.width=`${current/questions.length*100}%`;}
+function petals(){for(let i=0;i<34;i++){let p=document.createElement("span");p.className="petal";p.textContent=["💗","🌸","♥","🌷"][i%4];p.style.left=Math.random()*100+"%";p.style.animationDelay=Math.random()*1.8+"s";$("confetti").appendChild(p);setTimeout(()=>p.remove(),5000);}}
+$("start").onclick=()=>{show("quiz");renderQuestion();};
+$("yesBtn").onclick=()=>{answers.push({question:questions[current][1],answer:"آره"});current++;if(current<questions.length)renderQuestion();else show("contactSection");};
+const recipientEmail="amir.sepaha13900321@gmail.com";
+$("skipContact").onclick=()=>show("letterSection");
+$("sendAnswers").onclick=async()=>{
+  const consent=$("consentInput").checked;
+  const phone=$("phoneInput").value.trim();
+  const status=$("sendStatus");
+  if(!consent){status.textContent="برای ارسال، لطفاً ابتدا رضایتت رو تأیید کن؛ یا بدون ارسال ادامه بده.";return;}
+  if(phone && !/^[+0-9۰-۹()\\-\\s]{7,20}$/.test(phone)){status.textContent="شماره موبایل واردشده معتبر به نظر نمی‌رسه.";return;}
+  const details=answers.map((a,i)=>`${i+1}. ${a.question} — ${a.answer}`).join("\\n");
+  const payload=new FormData();
+  payload.append("email",recipientEmail);
+  payload.append("_subject","پاسخ‌های ثبت‌شده در سورپرایز");
+  payload.append("_template","table");
+  payload.append("شماره موبایل",phone || "وارد نشده");
+  payload.append("پاسخ‌ها",details);
+  payload.append("_captcha","false");
+  status.textContent="در حال ارسال...";
+  $("sendAnswers").disabled=true;
+  try{
+    const response=await fetch("https://formsubmit.co/ajax/"+recipientEmail,{method:"POST",body:payload,headers:{"Accept":"application/json"}});
+    const result=await response.json();
+    if(response.ok && result.success){
+      status.textContent="پاسخ‌ها ارسال شد. حالا ادامه بده ❤️";
+      $("sendAnswers").textContent="ادامه";
+      $("sendAnswers").onclick=()=>show("letterSection");
+    }else{
+      status.textContent="ارسال انجام نشد. ممکنه لازم باشه ابتدا ایمیل رو در FormSubmit تأیید کنی.";
+      $("sendAnswers").disabled=false;
+    }
+  }catch(e){
+    status.textContent="اتصال برقرار نشد. اینترنت رو بررسی کن و دوباره تلاش کن.";
+    $("sendAnswers").disabled=false;
+  }
+};
+$("openLetter").onclick=()=>{$("letterText").classList.remove("hidden");$("toDate").classList.remove("hidden");$("openLetter").textContent="💖";petals();};
+$("toDate").onclick=()=>show("dateSection");
+document.querySelectorAll(".place").forEach(btn=>btn.onclick=()=>{document.querySelectorAll(".place").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");selectedPlace={name:btn.dataset.place,icon:btn.dataset.icon};$("makeInvite").disabled=false;$("makeInvite").style.opacity="1";$("makeInvite").style.cursor="pointer";});
+$("makeInvite").onclick=()=>{if(!selectedPlace)return;$("chosenPlace").textContent=selectedPlace.icon+" "+selectedPlace.name;let d=$("dateInput").value;$("chosenDate").textContent=d?"تاریخ پیشنهادی: "+new Date(d+"T12:00:00").toLocaleDateString("fa-IR"):"زمانش رو با هم هماهنگ می‌کنیم؛";show("inviteSection");petals();};
+$("saveCard").onclick=()=>window.print();
+$("shareCard").onclick=async()=>{let data={title:"یه دعوت قشنگ ❤️",text:"یه سورپرایز برات دارم 💌",url:location.href};if(navigator.share){try{await navigator.share(data)}catch(e){}}else if(navigator.clipboard&&location.href.startsWith("http")){await navigator.clipboard.writeText(location.href);alert("لینک سایت کپی شد؛ برای ارسال، همین لینک رو بفرست.")}else{alert("برای اشتراک‌گذاری، فایل رو روی یک سایت میزبانی کن و لینک اون رو بفرست.")}};
+$("restart").onclick=()=>{current=0;selectedPlace=null;answers=[];$("phoneInput").value="";$("consentInput").checked=false;$("sendStatus").textContent="";$("sendAnswers").disabled=false;$("sendAnswers").textContent="ارسال پاسخ‌ها با ایمیل";$("dateInput").value="";document.querySelectorAll(".place").forEach(b=>b.classList.remove("selected"));$("makeInvite").disabled=true;$("makeInvite").style.opacity=".45";$("makeInvite").style.cursor="not-allowed";$("letterText").classList.add("hidden");$("toDate").classList.add("hidden");$("openLetter").textContent="💌";show("welcome");};
+$("musicBtn").onclick=async()=>{let a=$("music");if(a.paused){try{await a.play();$("musicBtn").textContent="♫ موسیقی: روشن"}catch(e){alert("برای پخش موسیقی اتصال اینترنت رو بررسی کن.")}}else{a.pause();$("musicBtn").textContent="♪ موسیقی: خاموش"}};
+</script>
+</body>
+</html>
